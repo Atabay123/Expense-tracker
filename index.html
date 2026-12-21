@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	 <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>personal_expanse_tracker</title>
   </head>
@@ -33,6 +33,33 @@
       <input type="date" id="date-input" required />
       <button type="submit">Add Expense</button>
     </form>
+
+    <div class="filter-buttons">
+      <div class="find-expense">
+        <button type="button" id="findByDateButton">find by date</button>
+        <input
+          type="date"
+          name="dateOfSearchingExpense"
+          id="dateOfExpenseForSearch"
+			 required
+        />
+      </div>
+		<div class="filter-order">
+        <button type="button" id="filterByAmountButton">
+          filter by amount
+        </button>
+        <select id="orderByAmount" required>
+          <option value="ascending">ascending</option>
+          <option value="descending">descending</option>
+        </select>
+		</div>
+      </div>
+    </div>
+
+    <div class="filtered-output">
+      <ul id="filteredExpensesByDateList"></ul>
+		<ul id="filteredExpensesByAmountList"></ul>
+    </div>
 
     <h2>Total: €<span id="total-display">0</span></h2>
     <ul id="expense-list"></ul>

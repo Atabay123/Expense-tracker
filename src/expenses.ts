@@ -63,3 +63,32 @@ export function sortExpensesByAmount(
     order === "ascending" ? a.amount - b.amount : b.amount - a.amount,
   );
 }
+
+export function findExpenseByDate(
+  expenses: Expense[],
+  targetDate: string,
+): Expense[] {
+  return expenses.filter(({ date }) => {
+    return date === targetDate;
+  });
+}
+
+
+
+
+
+export function filterAndSortExpensesByDate(
+  expenses: Expense[],
+  dateStart: string,
+  dateEnd: string,
+): Expense[] {
+  return expenses
+    .filter((expense) => expense.date >= dateStart && expense.date <= dateEnd)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// const filteredAndSortedExpensesByDate = filterAndSortExpensesByDate(
+//   allExpenses,
+//   "2026-12-20",
+//   "2026-12-21",
+// );

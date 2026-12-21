@@ -13,3 +13,32 @@ export const categoryInput = getElement("category-input", HTMLSelectElement);
 export const dateInput = getElement("date-input", HTMLInputElement);
 export const totalDisplay = getElement("total-display", HTMLSpanElement);
 export const expenseList = getElement("expense-list", HTMLUListElement);
+
+export const findByDateButton = getElement(
+  "findByDateButton",
+  HTMLButtonElement,
+);
+export const filterByAmountButton = getElement(
+  "filterByAmountButton",
+  HTMLButtonElement,
+);
+
+export const filteredExpensesByDateList = getElement(
+  "filteredExpensesByDateList",
+  HTMLUListElement,
+);
+
+export const filteredExpensesByAmountList = getElement(
+  "filteredExpensesByAmountList",
+  HTMLUListElement,
+);
+
+export const dateOfExpenseForSearchInput = getElement(
+  "dateOfExpenseForSearch",
+  HTMLInputElement,
+);
+
+export const orderByAmountInput = getElement(
+  "orderByAmount",
+  HTMLSelectElement,
+);

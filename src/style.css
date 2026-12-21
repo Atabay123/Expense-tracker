@@ -15,7 +15,6 @@ body {
 	margin: 0 auto;
 }
 
-/* Header */
 h1 {
 	text-align: center;
 	font-size: 1.85rem;
@@ -23,11 +22,11 @@ h1 {
 	margin-bottom: 1.5rem;
 }
 
-/* Form Layout */
-#expense-form {
+/* Shared White Card Style */
+#expense-form,
+.filter-buttons {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 0.75rem;
 	background: #ffffff;
 	padding: 1.25rem;
 	border-radius: 12px;
@@ -35,43 +34,68 @@ h1 {
 	margin-bottom: 1.5rem;
 }
 
-/* Make the title input and submit button span full width */
+#expense-form {
+	gap: 0.75rem;
+}
+
+.filter-buttons {
+	gap: 1rem;
+}
+
 #title-input,
 #expense-form button[type="submit"] {
 	grid-column: 1 / -1;
 }
 
+.find-expense,
+.filter-order {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+/* Shared Inputs & Selects */
 #expense-form input,
-#expense-form select {
+#expense-form select,
+.filter-buttons input,
+.filter-buttons select {
 	width: 100%;
 	padding: 0.65rem 0.85rem;
 	border: 1px solid #d1d5db;
 	border-radius: 8px;
 	font-size: 0.95rem;
 	background-color: #f9fafb;
+	color: #1f2937;
 	transition: border-color 0.2s, background-color 0.2s;
 }
 
 #expense-form input:focus,
-#expense-form select:focus {
+#expense-form select:focus,
+.filter-buttons input:focus,
+.filter-buttons select:focus {
 	outline: none;
 	border-color: #2563eb;
 	background-color: #ffffff;
 }
 
-#expense-form button[type="submit"] {
+/* Shared Primary Buttons */
+#expense-form button[type="submit"],
+.filter-buttons button {
+	width: 100%;
 	padding: 0.75rem;
 	background-color: #2563eb;
 	color: #ffffff;
-	font-size: 1rem;
+	font-size: 0.95rem;
 	font-weight: 600;
 	border: none;
 	border-radius: 8px;
 	cursor: pointer;
+	text-transform: capitalize;
 	transition: background-color 0.2s;
 }
 
-#expense-form button[type="submit"]:hover {
+#expense-form button[type="submit"]:hover,
+.filter-buttons button:hover {
 	background-color: #1d4ed8;
 }
 
@@ -96,25 +120,27 @@ h2 {
 	color: #16a34a;
 }
 
-/* Expense List */
-#expense-list {
+/* All Expense Lists (Main + Filtered) */
+#expense-list,
+#filteredExpensesByDateList,
+#filteredExpensesByAmountList {
 	list-style: none;
 	display: flex;
 	flex-direction: column;
-	gap: 0.65rem;
+	gap: 0.75rem;
 }
 
-/* Empty state message */
-#expense-list li:not(.expense-items) {
-	text-align: center;
-	color: #6b7280;
-	padding: 1.5rem;
-	background: #ffffff;
-	border-radius: 10px;
-	border: 1px dashed #d1d5db;
+#filteredExpensesByDateList,
+#filteredExpensesByAmountList {
+	margin-bottom: 1.5rem;
 }
 
-/* Individual Expense Row */
+#filteredExpensesByDateList:empty,
+#filteredExpensesByAmountList:empty {
+	display: none;
+}
+
+/* Individual Expense Rows */
 .expense-items {
 	display: flex;
 	justify-content: space-between;
@@ -126,6 +152,23 @@ h2 {
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 	border-left: 4px solid #2563eb;
 	font-size: 0.95rem;
+}
+
+/* Distinct tint for filtered/sorted results */
+#filteredExpensesByDateList .expense-items,
+#filteredExpensesByAmountList .expense-items {
+	background: #eff6ff;
+	border-left-color: #16a34a;
+}
+
+/* Empty State Message */
+li:not(.expense-items) {
+	text-align: center;
+	color: #6b7280;
+	padding: 1.25rem;
+	background: #ffffff;
+	border-radius: 10px;
+	border: 1px dashed #d1d5db;
 }
 
 /* Delete Button */
