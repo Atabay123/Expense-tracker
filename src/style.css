@@ -1,0 +1,148 @@
+/* Reset & Base Typography */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background-color: #f4f7f6;
+	color: #1f2937;
+	line-height: 1.5;
+	padding: 2.5rem 1rem;
+	max-width: 650px;
+	margin: 0 auto;
+}
+
+/* Header */
+h1 {
+	text-align: center;
+	font-size: 1.85rem;
+	color: #111827;
+	margin-bottom: 1.5rem;
+}
+
+/* Form Layout */
+#expense-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	background: #ffffff;
+	padding: 1.25rem;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	margin-bottom: 1.5rem;
+}
+
+/* Make the title input and submit button span full width */
+#title-input,
+#expense-form button[type="submit"] {
+	grid-column: 1 / -1;
+}
+
+#expense-form input,
+#expense-form select {
+	width: 100%;
+	padding: 0.65rem 0.85rem;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	background-color: #f9fafb;
+	transition: border-color 0.2s, background-color 0.2s;
+}
+
+#expense-form input:focus,
+#expense-form select:focus {
+	outline: none;
+	border-color: #2563eb;
+	background-color: #ffffff;
+}
+
+#expense-form button[type="submit"] {
+	padding: 0.75rem;
+	background-color: #2563eb;
+	color: #ffffff;
+	font-size: 1rem;
+	font-weight: 600;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+#expense-form button[type="submit"]:hover {
+	background-color: #1d4ed8;
+}
+
+/* Total Display Card */
+h2 {
+	background: #ffffff;
+	padding: 1rem 1.25rem;
+	border-radius: 12px;
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: #374151;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	margin-bottom: 1rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#total-display {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: #16a34a;
+}
+
+/* Expense List */
+#expense-list {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+}
+
+/* Empty state message */
+#expense-list li:not(.expense-items) {
+	text-align: center;
+	color: #6b7280;
+	padding: 1.5rem;
+	background: #ffffff;
+	border-radius: 10px;
+	border: 1px dashed #d1d5db;
+}
+
+/* Individual Expense Row */
+.expense-items {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	background: #ffffff;
+	padding: 0.85rem 1.15rem;
+	border-radius: 10px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+	border-left: 4px solid #2563eb;
+	font-size: 0.95rem;
+}
+
+/* Delete Button */
+.delete-button {
+	background-color: #fee2e2;
+	color: #dc2626;
+	border: none;
+	padding: 0.4rem 0.75rem;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.delete-button:hover {
+	background-color: #dc2626;
+	color: #ffffff;
+}

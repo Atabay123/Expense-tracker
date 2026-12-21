@@ -1,3 +1,20 @@
+function getElement<T extends HTMLElement>(id: string, type: new () => T): T {
+  const element = document.getElementById(id);
+  if (!(element instanceof type)) {
+    throw new Error(`Element #${id} is missing or is not a type ${type.name}`);
+  }
+
+  return element;
+}
+
+const form = getElement("expense-form", HTMLFormElement);
+const titleInput = getElement("title-input", HTMLInputElement);
+const amountInput = getElement("amount-input", HTMLInputElement);
+const categoryInput = getElement("category-input", HTMLSelectElement);
+const dateInput = getElement("date-input", HTMLInputElement);
+const totalDisplay = getElement("total-display", HTMLSpanElement);
+const expenseList = getElement("expense-list", HTMLUListElement);
+
 type Category = "education" | "food" | "game";
 
 interface Expense {
@@ -8,22 +25,22 @@ interface Expense {
   readonly id: string;
 }
 
-let allExpenses: Expense[] = [
-  {
-    title: "bought books",
-    amount: 6,
-    category: "education",
-    date: new Date().toISOString().slice(0, 10),
-    id: crypto.randomUUID(),
-  },
-  {
-    title: "bought food",
-    amount: 12,
-    category: "food",
-    date: new Date().toISOString().slice(0, 10),
-    id: crypto.randomUUID(),
-  },
-];
+const STORAGE_KEY = "personal_expenses";
+
+function saveExpenses(expenses: Expense[]): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+}
+
+function loadExpenses(): Expense[] {
+  const savedData = localStorage.getItem(STORAGE_KEY);
+  if (!savedData) {
+    return [];
+  }
+
+  return JSON.parse(savedData) as Expense[];
+}
+
+let allExpenses: Expense[] = loadExpenses();
 
 function calculateTotalExpenses(expenses: Expense[]): number {
   let totalExpenses: number = 0;
@@ -68,19 +85,9 @@ function addExpense(expenses: Expense[], newExpense: Expense): void {
   expenses.push(newExpense);
 }
 
-addExpense(allExpenses, {
-  title: "do smth",
-  amount: 45,
-  category: "game",
-  date: new Date().toISOString().slice(0, 10),
-  id: crypto.randomUUID(),
-});
-
 function deleteExpense(expenses: Expense[], targetId: string): Expense[] {
   return expenses.filter((expense) => expense.id !== targetId);
 }
-
-allExpenses = deleteExpense(allExpenses, "3");
 
 function calculateAverageExpense(expenses: Expense[]): number {
   if (expenses.length === 0) {
@@ -158,18 +165,61 @@ const filteredAndSortedExpensesByDate = filterAndSortExpensesByDate(
 );
 
 function displayAllExpenses(expenses: Expense[]): void {
+  expenseList.innerHTML = "";
+
   if (expenses.length === 0) {
-    console.log("No expenses to display");
+    expenseList.innerHTML = "<li>No expenses to display</li>";
     return;
   }
 
   for (const expense of expenses) {
     const formattedDate = expense.date.split("-").reverse().join(".");
-    const { title, amount, category, id } = expense;
-    console.log(
-      `Expense '${title}' of category '${category}' made at date: '${formattedDate}' with id: '${id}' has amount of: '${amount}'`,
-    );
+    const { title, amount, category } = expense;
+
+    const li = document.createElement("li");
+    li.textContent = `${title} ${formattedDate} ${category} - ${amount.toFixed(2)}EUR`;
+    li.classList.add("expense-items");
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.classList.add("delete-button");
+
+    deleteButton.addEventListener("click", () => {
+      allExpenses = deleteExpense(allExpenses, expense.id);
+      renderUI();
+      saveExpenses(allExpenses);
+    });
+
+    li.append(deleteButton);
+    expenseList.appendChild(li);
   }
 }
 
-displayAllExpenses(allExpenses);
+function displayTotalExpenses(): void {
+  const totalExpenses = calculateTotalExpenses(allExpenses);
+
+  totalDisplay.textContent = totalExpenses.toFixed(2);
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  addExpense(allExpenses, {
+    title: titleInput.value,
+    amount: +amountInput.value,
+    category: categoryInput.value as Category,
+    date: dateInput.value,
+    id: crypto.randomUUID(),
+  });
+
+  renderUI();
+  form.reset();
+  saveExpenses(allExpenses);
+});
+
+function renderUI(): void {
+  displayAllExpenses(allExpenses);
+  displayTotalExpenses();
+}
+
+renderUI();

@@ -3,11 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	 <link rel="stylesheet" href="src/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>personal_expanse_tracker</title>
   </head>
   <body>
+    <h1>Personal Expense Tracker</h1>
 
+    <form id="expense-form">
+      <input
+        type="text"
+        id="title-input"
+        placeholder="Title (e.g. Books)"
+        required
+      />
+      <input
+        type="number"
+        id="amount-input"
+        placeholder="Amount"
+        min="0.01"
+        step="0.01"
+        required
+      />
+      <select id="category-input">
+        <option value="education">Education</option>
+        <option value="food">Food</option>
+        <option value="game">Game</option>
+      </select>
+      <input type="date" id="date-input" required />
+      <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Total: €<span id="total-display">0</span></h2>
+    <ul id="expense-list"></ul>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
